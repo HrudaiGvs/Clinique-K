@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:transparent}.face{position:relative;width:380px;height:475px}
+.spot{position:absolute;width:10px;height:10px;margin:-5px;background:red;border-radius:50%}.spot.is-back{background:blue}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+</style></head><body>
+<div data-facemap data-zone="hair"><div class="face" data-sex="her">
+<button class="spot" data-zone-spot="hair"></button><button class="spot" data-zone-spot="forehead"></button><button class="spot" data-zone-spot="skin"></button>
+<button class="spot" data-zone-spot="smile"></button><button class="spot" data-zone-spot="jaw"></button><button class="spot" data-zone-spot="neck"></button>
+</div></div>
+<script src="facemap3d.js"></script>
+<script>
+window.render = function (sex) {
+  var face = document.querySelector('.face'); face.setAttribute('data-sex', sex);
+  return CKFacemap3D.mount(face, { still: true }).then(function (r) {
+    var spots = {}; document.querySelectorAll('.spot').forEach(function (s) { spots[s.dataset.zoneSpot] = [s.style.left, s.style.top, s.classList.contains('is-back')]; });
+    return { png: r.canvas.toDataURL('image/png'), spots: spots };
+  });
+};
+</script></body></html>

@@ -1,0 +1,8 @@
+# Environment configuration files
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+form_debug.log

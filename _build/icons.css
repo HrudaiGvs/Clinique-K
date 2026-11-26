@@ -1,0 +1,13 @@
+@font-face{font-family:"ck-icons";src:url("../fonts/ck-icons.woff2") format("woff2");font-display:block}.ph,.ph-bold{font-family:"ck-icons"!important;speak:never;font-style:normal;font-weight:normal;font-variant:normal;text-transform:none;line-height:1;display:inline-block;-webkit-font-smoothing:antialiased}
+.ph-arrow-right:before{content:"\e06c"}
+.ph-caret-down:before{content:"\e136"}
+.ph-chart-line-up:before{content:"\e156"}
+.ph-check:before{content:"\e182"}
+.ph-check-circle:before{content:"\e184"}
+.ph-dna:before{content:"\e924"}
+.ph-drop:before{content:"\e210"}
+.ph-first-aid:before{content:"\e56e"}
+.ph-info:before{content:"\e2ce"}
+.ph-magnifying-glass:before{content:"\e30c"}
+.ph-pill:before{content:"\e700"}
+.ph-shield-check:before{content:"\e40c"}

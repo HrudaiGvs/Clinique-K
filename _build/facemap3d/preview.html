@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#f8f8f4;display:flex;flex-wrap:wrap}
+.wrap{position:relative;width:380px;height:475px}.face{position:absolute;inset:0}canvas{position:absolute;inset:0;width:100%;height:100%}</style></head><body>
+<script src="facemap3d.js"></script>
+<script>
+window.preview = async function (sex, poses) {
+  for (const p of poses) {
+    const w = document.createElement('div'); w.className = 'wrap'; w.setAttribute('data-facemap', ''); w.dataset.zone = 'hair';
+    const f = document.createElement('div'); f.className = 'face'; f.dataset.sex = sex; w.appendChild(f); document.body.appendChild(w);
+    await CKFacemap3D.mount(f, { still: true, pose: p });
+  }
+  return true;
+};
+</script></body></html>

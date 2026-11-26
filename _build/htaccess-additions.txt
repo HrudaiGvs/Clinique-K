@@ -1,0 +1,38 @@
+# Clinique K: recommended .htaccess rules (Apache / LiteSpeed hosting)
+#
+# How to use:
+#   1. In FileZilla, check whether the website's root folder already has a file named .htaccess
+#      (turn on Server > Force showing hidden files to see it).
+#   2. If it does: download it, paste everything below at the END of it, and upload it again.
+#      Don't replace the existing file, because it may hold your HTTPS redirect.
+#   3. If it doesn't: upload this file and rename it to .htaccess on the server.
+# Every block is wrapped in <IfModule>, so the site still works if a module is missing.
+
+# --- keep private files private -----------------------------------------
+# process_form.php writes every booking request to form_debug.log, so block it.
+<FilesMatch "\.(log|env|sql|example)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+</FilesMatch>
+
+# --- compress text files ---------------------------------------------------
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript image/svg+xml application/json text/plain
+</IfModule>
+
+# --- browser caching -------------------------------------------------------
+# CSS/JS/logo URLs carry ?v=N and change whenever build.py's VERSION is raised,
+# so they can be cached for a year. Images are cached for a month, pages always revalidate.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
